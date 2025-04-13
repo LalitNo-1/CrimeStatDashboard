@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Login Registration Demo</title>
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;700&display=swap" rel="stylesheet">
+<!-- Add Font Awesome for social media icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+ {% load static %}
+ <link rel="stylesheet" href="{% static "css/style.css" %}">
+ <style>
+   /* Page Layout Styling */
+   html, body {
+     height: 100%;
+     margin: 0;
+     padding: 0;
+     box-sizing: border-box;
+     font-family: 'Mulish', sans-serif;
+     background-color: #121212;
+     color: #e0e0e0;
+   }
+   
+   body {
+     display: flex;
+     flex-direction: column;
+     min-height: 100vh;
+   }
+   
+   .content-wrapper {
+     flex: 1;
+     display: flex;
+     justify-content: center;
+     align-items: center;
+     padding: 20px;
+   }
+   
+   /* Footer Styling */
+   .footer {
+     background-color: #121212;
+     color: white;
+     text-align: center;
+     padding: 20px 0;
+     width: 100%;
+     margin-top: auto;
+     border-top: 1px solid #333;
+   }
+   
+   .social-icons {
+     margin: 15px 0;
+     display: flex;
+     justify-content: center;
+     align-items: center;
+   }
+   
+   .social-icons a {
+     color: white;
+     margin: 0 10px;
+     font-size: 24px;
+     transition: color 0.3s ease;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     text-decoration: none;
+   }
+   
+   .social-icons a i {
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     font-style: normal;
+   }
+   
+   .fab.fa-instagram::after,
+   .fab.fa-linkedin::after {
+     display: none;
+     content: "";
+   }
+   
+   .social-icons a:hover {
+     color: #8e44ad;
+   }
+   
+   .copyright {
+     font-size: 14px;
+     margin-bottom: 5px;
+   }
+   
+   .authors {
+     font-size: 14px;
+   }
+   
+   /* Enhanced Login/Signup Form Styling */
+   .shadow-wrap {
+     border-radius: 8px;
+     padding: 30px;
+     background-color: #1a1a1a;
+     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+     width: 100%;
+     max-width: 500px;
+   }
+   
+   .form-wrap {
+     background-color: #1e1e1e;
+     padding: 40px;
+     border-radius: 5px;
+     border: 1px solid #333;
+   }
+   
+   .form-wrap h3 {
+     text-align: center;
+     margin-bottom: 25px;
+     font-size: 24px;
+     color: white;
+   }
+   
+   .form-wrap button {
+     width: 100%;
+     padding: 12px;
+     border-radius: 5px;
+     background: #2c3e50;
+     color: #FFF;
+     font-size: 16px;
+     font-weight: 700;
+     border: none;
+     cursor: pointer;
+     margin-top: 20px;
+   }
+   
+   .form-wrap button:hover {
+     background-color: #8e44ad;
+   }
+   
+   /* Styling for form inputs */
+   .form-wrap input {
+     background-color: #2a2a2a;
+     border: 1px solid #444;
+     color: white;
+     padding: 10px;
+     border-radius: 4px;
+     width: 100%;
+     margin-bottom: 10px;
+   }
+   
+   .form-wrap label {
+     color: #cccccc;
+     display: block;
+     margin-bottom: 5px;
+     font-weight: 500;
+   }
+   
+   .signup-link {
+     display: block;
+     text-align: center;
+     margin-top: 20px;
+     color: #7f8c8d;
+     text-decoration: none;
+     font-size: 14px;
+   }
+   
+   .signup-link:hover {
+     color: #8e44ad;
+   }
+   
+   /* Contact Section Styling */
+   .contact-section {
+     background-color: #2c2c2c;
+     color: white;
+     text-align: center;
+     padding: 60px 20px;
+     width: 100%;
+   }
+   
+   .contact-section h2 {
+     font-size: 32px;
+     margin-bottom: 40px;
+     font-weight: 400;
+   }
+   
+   .contact-container {
+     display: flex;
+     justify-content: center;
+     gap: 40px;
+     max-width: 1200px;
+     margin: 0 auto;
+     flex-wrap: wrap;
+   }
+   
+   .contact-box {
+     flex: 1;
+     min-width: 300px;
+     max-width: 500px;
+     background-color: #333;
+     border: 1px solid #444;
+     border-radius: 4px;
+     padding: 40px 20px;
+     transition: transform 0.3s ease;
+   }
+   
+   .contact-box:hover {
+     transform: translateY(-5px);
+   }
+   
+   .contact-icon {
+     font-size: 40px;
+     margin-bottom: 20px;
+     color: #ccc;
+   }
+   
+   .contact-box h3 {
+     font-size: 24px;
+     margin-bottom: 10px;
+     font-weight: 400;
+   }
+   
+   .contact-box p {
+     color: #aaa;
+     margin-bottom: 25px;
+   }
+   
+   .contact-btn {
+     display: inline-block;
+     padding: 10px 25px;
+     background-color: #8e44ad;
+     color: white;
+     text-decoration: none;
+     border-radius: 4px;
+     font-weight: 500;
+     border: 2px solid #8e44ad;
+     box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+     transition: all 0.3s ease;
+   }
+   
+   .contact-btn:hover {
+     background-color: #9b59b6;
+     transform: translateY(-3px);
+     box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+     border-color: #a569bd;
+   }
+   
+   @media (max-width: 768px) {
+     .contact-container {
+       flex-direction: column;
+       align-items: center;
+     }
+     
+     .contact-box {
+       width: 100%;
+     }
+   }
+   
+   .logout-btn {
+     background: linear-gradient(to right, #e74c3c, #c0392b);
+     padding: 15px 30px;
+     border-radius: 5px;
+     transition: all 0.3s ease;
+     box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+     color: white;
+     font-weight: 600;
+   }
+   
+   .logout-btn:hover {
+     transform: translateY(-2px);
+     box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+     background: linear-gradient(to right, #c0392b, #e74c3c);
+   }
+ </style>
+ {% block extra_css %}{% endblock %}
+</head>
+<body>
+  <div class="content-wrapper">
+    {% block content %}{% endblock content %}
+  </div>
+  
+  <!-- Footer with copyright and social media links -->
+  <footer class="footer">
+    <div class="social-icons">
+      <a href="https://www.instagram.com/aayushshardaa" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.linkedin.com/in/aayush-sharda" target="_blank"><i class="fab fa-linkedin"></i></a>
+    </div>
+    <div class="copyright">© 2025 Crime Statistics Dashboard. All rights reserved.</div>
+    <div class="authors">Made by Aayush Sharda</div>
+  </footer>
+</body>
+</html>

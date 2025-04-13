@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crimes Against Women Statistics Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Add Font Awesome for social media icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Mulish', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px 0;
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+        .dashboard {
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 20px;
+        }
+        .card h2 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        .logout {
+            background-color: #e74c3c;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 4px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <h1>Crimes Against Women Statistics Dashboard</h1>
+            </div>
+            <nav>
+                <a href="#">Dashboard</a>
+                <a href="#">Reports</a>
+                <a href="#">Analytics</a>
+                <a href="/logout/" class="logout">Logout</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="dashboard">
+            <div class="card">
+                <h2>Crimes Against Women Overview</h2>
+                <p>This dashboard shows crime statistics against women based on actual data from 2001-2012.</p>
+                <p>Total incidents reported: 4,095,096</p>
+                <p><strong>Breakdown by crime type:</strong></p>
+                <ul>
+                    <li>Rape cases: 478,274</li>
+                    <li>Kidnapping and abduction: 527,814</li>
+                    <li>Dowry deaths: 182,404</li>
+                    <li>Assault on women: 906,310</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h2>Regional Distribution</h2>
+                <p>Crime distribution by region:</p>
+                <ul>
+                    <li>North Region: 739,412 incidents</li>
+                    <li>South Region: 939,228 incidents</li>
+                    <li>East Region: 778,632 incidents</li>
+                    <li>West Region: 860,538 incidents</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h2>Recent Years Analysis</h2>
+                <p>Most recent years data available:</p>
+                <ul>
+                    <li>2012 - Latest data year</li>
+                    <li>2011 - Previous year</li>
+                    <li>2010 - Year before</li>
+                </ul>
+                <p>This data is from India's official crime records tracked across states and districts.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- State Statistics Search Section -->
+    <div class="container" style="margin-top: 50px; margin-bottom: 50px;">
+        <div style="background-color: #fff; border-radius: 8px; box-shadow: 0 2px 15px rgba(0,0,0,0.1); padding: 40px; text-align: center;">
+            <h2 style="color: #2c3e50; margin-bottom: 20px; font-size: 28px;">See the statistics in a specific state</h2>
+            <p style="color: #555; margin-bottom: 30px; font-size: 16px;">Explore detailed crime data for any state in India. View state-specific statistics on various types of crimes against women.</p>
+            <a href="/state-search/" style="display: inline-block; background-color: #2c3e50; color: white; padding: 12px 30px; border-radius: 6px; text-decoration: none; font-weight: 600; transition: background-color 0.3s ease;">Search by State</a>
+        </div>
+    </div>
+    
+    <!-- Contact Section -->
+    <div style="background-color: #2c2c2c; color: white; text-align: center; padding: 60px 20px; width: 100%; margin-top: 50px;">
+        <h2 style="font-size: 32px; margin-bottom: 40px; font-weight: 400;">Get in touch with us</h2>
+        <div style="display: flex; justify-content: center; gap: 40px; max-width: 1200px; margin: 0 auto; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 300px; max-width: 500px; background-color: #333; border: 1px solid #444; border-radius: 4px; padding: 40px 20px; transition: transform 0.3s ease;">
+                <div style="font-size: 40px; margin-bottom: 20px; color: #ccc;">
+                    <i class="far fa-envelope"></i>
+                </div>
+                <h3 style="font-size: 24px; margin-bottom: 10px; font-weight: 400;">Email Us</h3>
+                <p style="color: #aaa; margin-bottom: 25px;">Write to us at aayush170605@gmail.com</p>
+                <a href="mailto:aayush170605@gmail.com" style="display: inline-block; padding: 10px 25px; background-color: #0099ff; color: white; text-decoration: none; border-radius: 4px; font-weight: 500; transition: background-color 0.3s ease;">Start Email</a>
+            </div>
+            
+            <div style="flex: 1; min-width: 300px; max-width: 500px; background-color: #333; border: 1px solid #444; border-radius: 4px; padding: 40px 20px; transition: transform 0.3s ease;">
+                <div style="font-size: 40px; margin-bottom: 20px; color: #ccc;">
+                    <i class="fas fa-phone-alt"></i>
+                </div>
+                <h3 style="font-size: 24px; margin-bottom: 10px; font-weight: 400;">Call Us</h3>
+                <p style="color: #aaa; margin-bottom: 25px;">Talk to us over the phone</p>
+                <a href="tel:+919099060271" style="display: inline-block; padding: 10px 25px; background-color: #0099ff; color: white; text-decoration: none; border-radius: 4px; font-weight: 500; transition: background-color 0.3s ease;">+91 90990 60271</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer with copyright and social media links -->
+    <footer style="background-color: #2c3e50; color: white; text-align: center; padding: 20px 0; margin-top: 0; width: 100%;">
+        <div style="margin: 15px 0;">
+            <a href="https://www.instagram.com/aayushshardaa" target="_blank" title="Aayush's Instagram" style="color: white; margin: 0 10px; font-size: 24px; text-decoration: none;">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="http://linkedin.com/in/aayush-sharda" target="_blank" title="Aayush's LinkedIn" style="color: white; margin: 0 10px; font-size: 24px; text-decoration: none;">
+                <i class="fab fa-linkedin"></i>
+            </a>
+            <a href="https://www.instagram.com/lalitno_1" target="_blank" title="Lalit's Instagram" style="color: white; margin: 0 10px; font-size: 24px; text-decoration: none;">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/lalit-sampathirao" target="_blank" title="Lalit's LinkedIn" style="color: white; margin: 0 10px; font-size: 24px; text-decoration: none;">
+                <i class="fab fa-linkedin"></i>
+            </a>
+        </div>
+        <div style="font-size: 14px; margin-bottom: 5px;">
+            &copy; 2024 Crime Statistics Dashboard. All rights reserved.
+        </div>
+        <div style="font-size: 14px;">
+            Made by Aayush Sharda and Lalit Sampathirao
+        </div>
+    </footer>
+</body>
+</html>

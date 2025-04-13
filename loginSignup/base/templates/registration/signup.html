@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="shadow-wrap">
+  <div class="form-wrap">
+    <div class="login-header">
+      <div class="logo-icon">📊</div>
+      <h3>Create Your Account</h3>
+      <p class="login-subtitle">Join to explore crime statistics data</p>
+    </div>
+    
+    <form method="POST">
+      {% csrf_token %}
+      <div class="input-group">
+        <label for="id_username">Username</label>
+        {{ form.username }}
+        {% if form.username.errors %}
+          <ul class="errorlist">
+            {% for error in form.username.errors %}
+              <li>{{ error }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+      <div class="input-group">
+        <label for="id_password1">Password</label>
+        {{ form.password1 }}
+        {% if form.password1.errors %}
+          <ul class="errorlist">
+            {% for error in form.password1.errors %}
+              <li>{{ error }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+        <p class="password-help">Your password must be 8+ characters and can't be too common</p>
+      </div>
+      <div class="input-group">
+        <label for="id_password2">Confirm Password</label>
+        {{ form.password2 }}
+        {% if form.password2.errors %}
+          <ul class="errorlist">
+            {% for error in form.password2.errors %}
+              <li>{{ error }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+      <button type="submit" class="login-btn">Create Account</button>
+    </form>
+    
+    <div class="form-footer">
+      <a class="signup-link" href="{% url "base:login" %}">Already have an account? <span>Login</span></a>
+    </div>
+  </div>
+</div>
+
+<style>
+  .shadow-wrap {
+    max-width: 450px;
+    margin: 0 auto;
+    background-color: rgba(26, 26, 26, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid #333;
+    border-radius: 10px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+  }
+  
+  .form-wrap {
+    padding: 40px;
+    border-radius: 8px;
+  }
+  
+  .login-header {
+    text-align: center;
+    margin-bottom: 35px;
+  }
+  
+  .logo-icon {
+    font-size: 42px;
+    margin-bottom: 20px;
+  }
+  
+  .login-header h3 {
+    margin-bottom: 10px;
+    font-size: 26px;
+    font-weight: 700;
+    background: linear-gradient(45deg, #fff, #ccc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .login-subtitle {
+    color: #aaa;
+    font-size: 14px;
+  }
+  
+  .input-group {
+    margin-bottom: 25px;
+  }
+  
+  .input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #ddd;
+  }
+  
+  .input-group input {
+    width: 100%;
+    padding: 12px 15px;
+    background-color: #2a2a2a;
+    border: 1px solid #444;
+    border-radius: 6px;
+    color: white;
+    font-size: 15px;
+    transition: all 0.3s ease;
+  }
+  
+  .input-group input:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+    outline: none;
+  }
+  
+  .password-help {
+    font-size: 12px;
+    color: #888;
+    margin-top: 5px;
+  }
+  
+  .login-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    background: linear-gradient(45deg, #2c3e50, #3498db);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+  
+  .login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    background: linear-gradient(45deg, #34495e, #2980b9);
+  }
+  
+  .form-footer {
+    margin-top: 30px;
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid #333;
+  }
+  
+  .signup-link {
+    color: #aaa;
+    font-size: 14px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  
+  .signup-link span {
+    color: #3498db;
+    font-weight: 600;
+  }
+  
+  .signup-link:hover {
+    color: #ddd;
+  }
+  
+  .signup-link:hover span {
+    text-decoration: underline;
+  }
+  
+  /* Error message styling */
+  .errorlist {
+    color: #e74c3c;
+    list-style-type: none;
+    padding: 0;
+    margin: 5px 0 10px;
+    font-size: 12px;
+  }
+</style>
+{% endblock content %}
