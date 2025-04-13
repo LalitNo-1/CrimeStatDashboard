@@ -3,4 +3,8 @@ pandas
 numpy
 python-dateutil
 django-crispy-forms
-django-bootstrap4 
+django-bootstrap4
+gunicorn
+whitenoise
+psycopg2-binary
+dj-database-url 

@@ -1,0 +1,1 @@
+web: cd loginSignup && gunicorn loginSignup.wsgi --log-file - 
