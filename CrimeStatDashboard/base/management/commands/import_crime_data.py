@@ -6,7 +6,7 @@ class Command(BaseCommand):
     help = 'Import crime statistics from CSV'
 
     def handle(self, *args, **kwargs):
-        file_path = '/Users/aayushsharda/Documents/login_page/DATASET_DBMS/CRIME_WOMEN_2001-2012.csv'
+        file_path = '/Users/aayushsharda/Documents/CrimeStatDashboard/DATASET_DBMS/CRIME_WOMEN_2001-2012.csv'
         
         try:
             df = pd.read_csv(file_path)
